@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>SpesaSmart</title>
+<meta name="claude:search" content="Prototipo di app per il supermercato, SpesaSmart, del gruppo Coop-Eration Z. Si usa per vedere l’affluenza, preparare la lista, orientarsi tra le corsie, pagare dal telefono e prenotare la shopping lounge o l’area bambini. Aspetto moderno blu notte con colori vivaci, simile alle app di una catena di supermercati.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#efe6d8;--card:#faf6ef;--ink:#2d2218;--mut:#7a6a58;--in:#7a4e2d;--mint:#6b7f4e;--sun:#b9842f;--red:#a8452f;--line:#e0d3bf;--night:#3b2a1d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1610;--card:#2a2018;--ink:#f3e9da;--mut:#b6a58f;--line:#3a2d22;--in:#c89a6a;--night:#3a2b1f}}
+:root[data-theme="dark"]{--bg:#1d1610;--card:#2a2018;--ink:#f3e9da;--mut:#b6a58f;--line:#3a2d22;--in:#c89a6a;--night:#3a2b1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
+body.big{font-size:19px}
+#app{max-width:430px;margin:0 auto;min-height:100vh;padding:14px 16px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.1em}
+.mark{width:34px;height:34px;border-radius:11px;background:var(--night);display:grid;place-items:center;font-size:17px}
+.aa{border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;border-radius:12px;padding:7px 12px;font-size:.95em;cursor:pointer}
+.hero{background:var(--night);color:#fff;border-radius:24px;padding:20px;margin-bottom:16px;display:flex;gap:16px;align-items:center}
+.hero small{opacity:.8}.hero h1{margin:2px 0 6px;font-size:1.45em;line-height:1.15}.hero p{margin:0;opacity:.9;font-size:.92em}
+.ring{flex:none;width:86px;height:86px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:grid;place-items:center}
+.ring b{width:68px;height:68px;border-radius:50%;background:var(--night);display:grid;place-items:center;font-size:1.3em}
+.slogan{font-size:1.5em;font-weight:800;line-height:1.15;margin:4px 2px 16px;letter-spacing:-.02em}
+.slogan span{color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);border-radius:20px;padding:14px;text-align:left;color:var(--ink);cursor:pointer;font:inherit;background:var(--card);min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.tile i{font-style:normal;width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:19px}
+.tile b{font-size:.95em}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px}
+h2{font-size:1.05em;margin:0 0 10px}.h{font-size:1.5em;font-weight:800;margin:4px 0 12px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-size:1em;font-weight:700;background:var(--in);color:#fff;cursor:pointer;font-family:inherit}
+.btn.g{background:color-mix(in srgb,var(--in) 14%,var(--card));color:var(--in)}
+.btn:disabled{opacity:.4}
+.back{border:0;background:none;color:var(--in);font-weight:700;padding:0 0 10px;font-size:1em;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.note{color:var(--mut);font-size:.85em}
+.pill{border-radius:10px;padding:3px 9px;font-size:.8em;color:#fff;font-weight:700;white-space:nowrap}.ok{background:var(--mint)}.mid{background:var(--sun)}.bad{background:var(--red)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px}.bars div{flex:1;border-radius:6px 6px 2px 2px}
+.lbl{display:flex;gap:5px;font-size:.7em;color:var(--mut)}.lbl span{flex:1;text-align:center}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:10px;border:0;background:var(--bg);color:var(--in);font-weight:800;font-size:1.1em;cursor:pointer}
+input[type=text]{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;font-size:1em;min-width:0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar div{height:100%;background:var(--in)}
+.msg{background:var(--bg);border-radius:16px;padding:10px 12px;margin:6px 0;max-width:88%}.msg.me{background:var(--in);color:#fff;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{border:1px solid var(--in);background:none;color:var(--in);border-radius:14px;padding:7px 12px;font-size:.85em;cursor:pointer;font-family:inherit}.chip.on{background:var(--in);color:#fff}
+.dots{display:flex;gap:6px;margin-bottom:14px}.dots i{height:5px;flex:1;border-radius:3px;background:var(--line)}.dots i.on{background:var(--in)}
+.big2{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:22px;padding:18px;margin-bottom:10px;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.big2 i{font-style:normal;font-size:2em}.big2 b{display:block;font-size:1.1em}.big2 span{opacity:.9;font-size:.88em}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:16px;background:var(--bg);margin-bottom:8px;border:2px solid transparent;cursor:pointer;width:100%;color:var(--ink);font:inherit;text-align:left}.opt.on{border-color:var(--in)}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
+.seat{aspect-ratio:1;border-radius:13px;border:0;background:var(--bg);color:var(--ink);font-size:1.05em;cursor:pointer}.seat.t{opacity:.35;cursor:default}.seat.m{background:var(--in);color:#fff}
+.code{font-size:2em;font-weight:800;letter-spacing:.08em;text-align:center;padding:14px;border-radius:18px;border:2px dashed var(--in);margin:12px 0;color:var(--in)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
+nav div{pointer-events:auto;display:flex;align-items:center;width:100%;max-width:400px;background:var(--night);border-radius:26px;padding:8px 10px;box-shadow:0 10px 30px rgba(18,26,51,.35)}
+nav button{flex:1;border:0;background:none;color:#c9b8a3;font-size:.72em;cursor:pointer;font-family:inherit;padding:4px 0}nav button span{display:block;font-size:1.5em}nav button.on{color:#fff;font-weight:700}
+nav button.mid{flex:none;width:62px;height:62px;margin:-26px 6px 0;border-radius:50%;background:#efe6d8;color:#3b2a1d;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+svg text{font-family:inherit}svg rect[opacity]{filter:saturate(.5)}svg circle{fill:#7a4e2d}svg polyline{stroke:#a67c52}nav button span{filter:sepia(.7)}.h,.hero h1,h2,.brand{font-family:Georgia,"Times New Roman",serif}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav><div id="nav"></div></nav>
+<script>
+var items=[
+{n:`Mele Golden`,r:`Ortofrutta`,p:1.99,q:1,i:`🍎`},{n:`Pane fresco`,r:`Panetteria`,p:1.20,q:1,i:`🥖`},
+{n:`Pasta`,r:`Corsia 1`,p:1.49,q:1,i:`🍝`},{n:`Parmigiano`,r:`Corsia 2`,p:3.10,q:1,i:`🧀`},
+{n:`Latte`,r:`Corsia 2`,p:1.35,q:1,i:`🥛`},{n:`Acqua`,r:`Corsia 3`,p:0.45,q:6,i:`💧`},{n:`Gelato`,r:`Corsia 4`,p:3.20,q:1,i:`🍦`}];
+var hours=[30,35,55,62,70,48,35,38,60,78,88,70,30];
+var scans=[[`Pasta Barilla 500 g`,`1,49 €`,`A`,`Pasta Coop 500 g a 0,99 €: risparmi 0,50 €`],[`Biscotti al cioccolato`,`2,30 €`,`D`,`Biscotti integrali a 1,90 €: più fibre, meno zuccheri`],[`Latte intero 1 l`,`1,35 €`,`B`,`Latte Coop a 1,19 €: risparmi 0,16 €`]];
+var fL=[[`Oggi 15:00-16:00`,4],[`Oggi 20:00-21:00`,7],[`Domani 09:00-10:00`,10]];
+var fK=[[`Oggi 16:00-18:00`,3],[`Oggi 18:00-20:00`,1],[`Sabato 10:00-12:00`,4]];
+var S={v:`home`,done:{},alert:false,promo:{0:true},scan:0,paid:false,chat:[],F:{t:null,f:null,s:null,a:null,ok:false,step:0},qa:false};
+var $=function(s){return document.querySelector(s)};
+function tot(){return items.reduce(function(a,b){return a+b.p*b.q},0)}
+function eur(n){return n.toFixed(2).replace(".",",")+` €`}
+function go(v){S.v=v;if(v==`prenota`&&S.F.ok)S.F={t:null,f:null,s:null,a:null,ok:false,step:0};render();window.scrollTo(0,0)}
+function tile(i,t,v,c,d){return `<button class="tile" style="--c:${c}" onclick="go('${v}')"><i>${i}</i><span><b>${t}</b><br><small class="note">${d}</small></span></button>`}
+function back(){return `<button class="back" onclick="go('home')">‹ Indietro</button>`}
+var V={
+home:function(){return `<div class="hero"><div class="ring" style="--p:78"><b>78%</b></div><div><small>Coop Centro, adesso</small><h1>Molto affollato</h1><p>Alle 20:00 coda quasi zero</p></div></div>
+<div class="grid">`+tile(`📊`,`Affluenza`,`afflu`,`#4b5bff`,`Quando andare`)+tile(`📝`,`Lista efficiente`,`lista`,`#12b886`,`Ordinata sul percorso`)+tile(`🧭`,`Navigatore`,`naviga`,`#f59f00`,`Mappa guidata`)+tile(`🤖`,`Assistente IA`,`ia`,`#7c4dff`,`Ricette e corsie`)+tile(`📷`,`Product scanner`,`scanner`,`#ff5a5f`,`Prezzi e allergeni`)+tile(`🎁`,`Sconti e premi`,`premi`,`#f59f00`,`1240 punti`)+tile(`🛋️`,`Quiet e lounge`,`lounge`,`#12b886`,`Prenota un posto`)+tile(`🧒`,`Area bambini`,`bimbi`,`#4b5bff`,`Prenota una fascia`)+`</div>`},
+afflu:function(){var b=hours.map(function(v,i){return `<div style="height:${v}%;background:${v>70?'var(--red)':v>45?'var(--sun)':'var(--mint)'}${i==9?';outline:2px solid var(--ink)':''}"></div>`}).join(``);var l=hours.map(function(v,i){return `<span>${8+i}</span>`}).join(``);
+return back()+`<div class="h">Affluenza oggi</div><div class="card"><p>Ore 17:00 · <b style="color:var(--red)">Molto affollato</b> (78%) · coda ~10 min</p><div class="bars">${b}</div><div class="lbl">${l}</div></div><div class="card"><h2>Momento migliore</h2><p>Vai alle <b>20:00</b>: poca gente e quasi niente coda alle casse.</p><label><input type="checkbox" ${S.alert?'checked':''} onchange="S.alert=this.checked"> Avvisami quando c’è poca gente</label><p class="note">Stima da dati anonimi delle casse e dei dispositivi collegati al WiFi del negozio.</p></div>`},
+lista:function(){var t=tot(),left=25-t;var r=items.map(function(it,i){return `<div class="row"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" ${S.done[i]?'checked':''} onchange="S.done[${i}]=this.checked"><span style="font-size:1.5em">${it.i}</span><span><b>${it.n}</b><br><small class="note">${it.r} · ${eur(it.p)}</small></span></label><div class="qty"><button onclick="q(${i},-1)" aria-label="Meno">−</button><b>${it.q}</b><button onclick="q(${i},1)" aria-label="Più">+</button></div></div>`}).join(``);
+return back()+`<div class="h">La mia lista</div><div class="card"><div class="row"><span>Budget</span><b>25,00 €</b></div><div class="bar"><div style="width:${Math.min(100,t/25*100)}%"></div></div><p class="note">${left>=0?'Ti restano '+eur(left):'Sei sopra budget di '+eur(-left)}</p></div><div class="card">${r}<div class="row"><input type="text" id="np" placeholder="Aggiungi prodotto…"><button class="btn" style="width:50px;padding:12px" onclick="add()" aria-label="Aggiungi">+</button></div></div><div class="card"><div class="row"><b>Totale stimato</b><b style="color:var(--in);font-size:1.2em">${eur(t)}</b></div></div><button class="btn" onclick="go('naviga')">Mostra il percorso</button>`},
+naviga:function(){var P=[[70,32],[205,32],[150,150],[210,100],[210,175],[150,108],[70,100]];var path=P.map(function(p){return p.join(",")}).join(" ");var d=P.map(function(p,i){return `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#4b5bff"/><text x="${p[0]}" y="${p[1]+4}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">${i+1}</text>`}).join(``);
+return `<div class="h">Navigatore</div><div class="card"><div class="row"><span>Prossima tappa<br><b>Mele Golden · Ortofrutta</b></span><small class="note">7 rimaste · ~14 min</small></div><button class="btn g" onclick="this.textContent='Trovato ✓'">Trovato ✓</button></div><div class="card"><svg viewBox="0 0 290 260" width="100%" role="img" aria-label="Mappa del negozio con percorso"><rect x="5" y="5" width="280" height="250" rx="18" fill="var(--bg)"/><rect x="25" y="14" width="100" height="36" rx="10" fill="var(--line)"/><text x="75" y="36" font-size="10" text-anchor="middle" fill="var(--ink)">Ortofrutta</text><rect x="165" y="14" width="100" height="36" rx="10" fill="var(--line)"/><text x="215" y="36" font-size="10" text-anchor="middle" fill="var(--ink)">Panetteria</text><rect x="30" y="70" width="38" height="120" rx="10" fill="#12b886" opacity=".55"/><rect x="95" y="70" width="38" height="120" rx="10" fill="#f59f00" opacity=".6"/><rect x="160" y="70" width="38" height="120" rx="10" fill="#ff5a5f" opacity=".6"/><rect x="225" y="70" width="38" height="120" rx="10" fill="#f59f00" opacity=".6"/><text x="49" y="130" font-size="9" text-anchor="middle" fill="var(--ink)" transform="rotate(-90 49 130)">C1 Pasta</text><text x="114" y="130" font-size="9" text-anchor="middle" fill="var(--ink)" transform="rotate(-90 114 130)">C2 Latticini</text><text x="179" y="130" font-size="9" text-anchor="middle" fill="var(--ink)" transform="rotate(-90 179 130)">C3 Bevande</text><text x="244" y="130" font-size="9" text-anchor="middle" fill="var(--ink)" transform="rotate(-90 244 130)">C4 Surgelati</text><rect x="70" y="212" width="150" height="24" rx="10" fill="#121a33"/><text x="145" y="228" font-size="11" fill="#fff" text-anchor="middle">Casse</text><polyline points="${path}" fill="none" stroke="#4b5bff" stroke-width="2.5" stroke-dasharray="5 4"/>${d}</svg><p class="note">Verde poca gente, giallo medio, rosso affollato. Corsia 3 è la più affollata (85%): conviene passarci per ultima.</p></div>`},
+scanner:function(){var s=scans[S.scan];return back()+`<div class="h">Product scanner</div><div class="card"><div style="background:#0d1226;border-radius:18px;height:130px;display:grid;place-items:center;color:#fff;border:2px dashed var(--in)">📷 Inquadra il codice a barre</div><button class="btn" style="margin-top:10px" onclick="S.scan=(S.scan+1)%3;render()">Simula scansione</button></div><div class="card"><h2>${s[0]}</h2><p><b>${s[1]}</b> <span class="pill ok">Nutri-Score ${s[2]}</span></p><p class="note">💡 ${s[3]}</p><button class="btn g" onclick="addN('${s[0]}',${parseFloat(s[1].replace(',','.'))})">Aggiungi alla lista</button></div><p class="note">Prezzi e scansione sono simulati nel prototipo.</p>`},
+paga:function(){if(S.paid)return `<div class="card" style="text-align:center"><div style="font-size:3em">✅</div><h2>Pagamento completato</h2><p>Hai speso ${eur(tot())} e guadagnato 30 punti. Mostra il codice all’uscita.</p><button class="btn g" onclick="S.paid=false;render()">Torna al riepilogo</button></div>`;
+return `<div class="h">Paga dal telefono</div><div class="card"><p class="note">Salta la fila e mostra il codice all’uscita.</p>`+items.map(function(it){return `<div class="row"><span>${it.i} ${it.n} × ${it.q}</span><b>${eur(it.p*it.q)}</b></div>`}).join(``)+`<div class="row"><b>Totale</b><b style="color:var(--mint);font-size:1.2em">${eur(tot())}</b></div><p class="note">Guadagnerai 30 punti</p></div><button class="btn" onclick="S.paid=true;render()">Paga con il telefono</button><p class="note">Pagamento simulato: per renderlo vero servono accordi con i supermercati.</p>`},
+ia:function(){return back()+`<div class="h">Assistente IA</div><div class="card"><div class="msg">Ciao! Chiedimi cosa cucinare, dove trovare un prodotto o quanto spendi.</div>`+S.chat.map(function(m){return `<div class="msg ${m[0]?'me':''}">${m[1]}</div>`}).join(``)+`<div class="chips">`+[`Cosa cucino stasera?`,`Quando c’è meno coda?`,`Dov’è il latte?`,`Quanto spendo?`].map(function(c,i){return `<button class="chip" onclick="ask(${i})">${c}</button>`}).join(``)+`</div></div><p class="note">Risposte simulate nel prototipo.</p>`},
+premi:function(){return back()+`<div class="hero"><div><small>I tuoi punti</small><h1>1240</h1><p>Mancano 260 al buono da 5 €</p></div></div><div class="card"><h2>Sconti per te</h2>`+[`−30% Mele Golden 1 kg`,`2×1 Gelato vaniglia`,`−20% Pasta 500 g`].map(function(x,i){return `<div class="row"><span>🏷️ ${x}</span><button class="chip ${S.promo[i]?'on':''}" onclick="S.promo[${i}]=!S.promo[${i}];render()">${S.promo[i]?'Attivato ✓':'Attiva'}</button></div>`}).join(``)+`</div>`},
+lounge:function(){S.F={t:`l`,f:null,s:null,a:null,ok:false,step:1};S.v=`prenota`;return V.prenota()},
+bimbi:function(){S.F={t:`k`,f:null,s:null,a:null,ok:false,step:1};S.v=`prenota`;return V.prenota()},
+prenota:function(){var F=S.F,L=F.t==`l`,fs=L?fL:fK;var dots=`<div class="dots">`+[0,1,2,3].map(function(i){return `<i class="${i<=F.step?'on':''}"></i>`}).join(``)+`</div>`;
+if(F.ok)return `<div class="card" style="text-align:center"><div style="font-size:3em">${L?'🛋️':'🧒'}</div><h2>Prenotazione confermata</h2><p>${L?'Lounge':'Area bambini'} · ${fs[F.f][0]}<br>${L?'Posto '+(F.s+1):'Età '+F.a}</p><div class="code">Q-4821</div><p class="note">Mostra il codice all’ingresso. Prenotazione simulata nel prototipo.</p><button class="btn g" onclick="go('home')">Torna alla home</button></div>`;
+if(F.step==0)return `<div class="h">Prenota il tuo tempo</div><p class="note" style="margin-top:-6px">Cosa ti serve oggi?</p><button class="big2" style="background:var(--night)" onclick="S.F={t:'l',f:null,s:null,a:null,ok:false,step:1};render()"><i>🛋️</i><div><b>Quiet e lounge</b><span>Un posto tranquillo dove fermarti</span></div></button><button class="big2" style="background:var(--night)" onclick="S.F={t:'k',f:null,s:null,a:null,ok:false,step:1};render()"><i>🧒</i><div><b>Area bambini</b><span>Mentre fai la spesa, giocano in sicurezza</span></div></button><p class="note">Area bambini: gestita da studenti formati. Prima del lancio serve una consulenza legale su sicurezza e responsabilità.</p>`;
+var body=``;
+if(F.step==1)body=`<h2>Scegli una fascia</h2>`+fs.map(function(x,i){return `<button class="opt ${F.f===i?'on':''}" onclick="S.F.f=${i};S.F.step=2;render()"><span><b>${x[0]}</b><br><small class="note">${L?'Fascia quiet · '+(10-x[1])+' posti occupati':'Età 3-10 anni · '+x[1]+' posti liberi'}</small></span><span class="pill ok">Libera</span></button>`}).join(``);
+else if(F.step==2&&L){var o=fL[F.f][1],st=``;for(var i=0;i<10;i++){var t=i>=o;st+=`<button class="seat ${t?'t':''} ${F.s===i?'m':''}" ${t?'disabled':`onclick="S.F.s=${i};S.F.step=3;render()"`} aria-label="Posto ${i+1}${t?' occupato':''}">${t?'✕':i+1}</button>`}body=`<h2>Scegli un posto</h2><p class="note">${fL[F.f][0]} · ${o} liberi su 10</p><div class="seats">${st}</div>`}
+else if(F.step==2)body=`<h2>Età del bambino</h2><div class="chips">`+[`3-5`,`6-8`,`9-10`].map(function(a){return `<button class="chip" onclick="S.F.a='${a}';S.F.step=3;render()">${a} anni</button>`}).join(``)+`</div>`;
+else body=`<h2>Riepilogo</h2><div class="row"><span>Servizio</span><b>${L?'Quiet e lounge':'Area bambini'}</b></div><div class="row"><span>Fascia</span><b>${fs[F.f][0]}</b></div><div class="row"><span>${L?'Posto':'Età'}</span><b>${L?F.s+1:F.a+' anni'}</b></div><button class="btn" style="margin-top:12px" onclick="S.F.ok=true;render()">Conferma prenotazione</button>`;
+return `<button class="back" onclick="S.F.step>1?(S.F.step--,render()):(S.F.step=0,render())">‹ Indietro</button>${dots}<div class="card">${body}</div>`}
+};
+function q(i,d){items[i].q=Math.max(0,items[i].q+d);render()}
+function add(){var v=$("#np").value.trim();if(v)addN(v,1.5)}
+function addN(n,p){items.push({n:n,r:`Corsia 5`,p:p,q:1,i:`🛍️`});render()}
+function ask(k){var Q=[`Cosa cucino stasera?`,`Quando c’è meno coda?`,`Dov’è il latte?`,`Quanto spendo?`],A=[`Con pasta e latte: pasta cremosa al formaggio, pronta in 15 minuti. Ti mancano formaggio e panna.`,`Alle 20:00 l’affluenza è circa 30%: quasi niente coda. È anche una fascia quiet.`,`Corsia 2, scaffale dei latticini, vicino al parmigiano.`,`Il totale stimato è ${eur(tot())} su un budget di 25,00 €.`];S.chat.push([1,Q[k]],[0,A[k]]);render()}
+function render(){var v=S.v,html=(V[v]||V.home)();if(S.v==`prenota`&&!S.F.t)S.F.step=0;
+$("#app").innerHTML=`<div class="top"><div class="brand"><div class="mark">🛒</div>SpesaSmart</div><button class="aa" onclick="document.body.classList.toggle('big')" aria-label="Ingrandisci il testo">Aa</button></div>`+html;
+var n=[[`home`,`🏠`,`Home`],[`naviga`,`🧭`,`Naviga`],[`prenota`,`✨`,`Prenota`],[`paga`,`💳`,`Paga`]];
+$("#nav").innerHTML=n.slice(0,2).map(function(x){return nb(x)}).join(``)+nb(n[2],1)+nb(n[3]);
+function nb(x,m){return `<button class="${m?'mid':''} ${S.v==x[0]?'on':''}" onclick="${x[0]==`prenota`?`S.F={t:null,f:null,s:null,a:null,ok:false,step:0};`:``}go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`}}
+render();
+</script>
+</body>
+</html>
